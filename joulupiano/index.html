@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Joulupiano</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎹</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="snow" aria-hidden="true"></div>
+
+  <header>
+    <h1>🎅 Joulupiano 🎹</h1>
+    <label class="song-pick">
+      <span>Kappale</span>
+      <select id="songSelect"></select>
+    </label>
+  </header>
+
+  <main>
+    <section class="modes" aria-label="Valitse tapa harjoitella">
+      <button class="mode active" data-mode="listen">👂 Kuuntele ja soita mukana</button>
+      <button class="mode" data-mode="practice">⭐ Harjoittele nuotti kerrallaan</button>
+    </section>
+
+    <section class="status" aria-live="polite">
+      <div id="message">Paina ▶ Soita, niin kuulet kappaleen. Vihreä kosketin soi nyt, keltainen seuraavaksi.</div>
+      <div id="stars" title="Oikein soitetut nuotit">⭐ 0</div>
+    </section>
+
+    <section class="sheet" id="sheet" aria-label="Sanat ja nuotit"></section>
+
+    <section class="piano-wrap">
+      <div id="piano" class="piano" role="group" aria-label="Pianon koskettimet"></div>
+    </section>
+
+    <section class="controls">
+      <div class="buttons listen-only">
+        <button id="playBtn" class="big green">▶ Soita</button>
+        <button id="restartBtn" class="big">⏮ Alusta</button>
+        <button id="loopBtn" class="big toggle" aria-pressed="false">🔁 Toista uudelleen</button>
+      </div>
+      <div class="buttons practice-only" hidden>
+        <button id="prevBtn" class="big">⬅ Edellinen</button>
+        <button id="hintBtn" class="big green">🔔 Kuuntele nuotti</button>
+        <button id="nextBtn" class="big">Seuraava ➡</button>
+        <button id="practiceRestartBtn" class="big">⏮ Alusta</button>
+      </div>
+
+      <div class="sliders">
+        <label class="slider">
+          <span>Nopeus</span>
+          <span class="turtle">🐢</span>
+          <input id="speed" type="range" min="40" max="150" step="10" value="80">
+          <span class="turtle">🐇</span>
+          <output id="speedOut">80 %</output>
+        </label>
+        <label class="check listen-only">
+          <input id="melodySound" type="checkbox" checked>
+          <span>Melodia soi (pois päältä: soita itse vihreitä)</span>
+        </label>
+        <label class="check">
+          <input id="showNames" type="checkbox" checked>
+          <span>Näytä sävelten nimet</span>
+        </label>
+      </div>
+    </section>
+
+    <details class="help">
+      <summary>Ohjeet aikuiselle</summary>
+      <p><b>Kuuntele ja soita mukana:</b> sovellus soittaa melodian. Vihreä kosketin soi juuri nyt, vaaleankeltainen on seuraava. Kun poistat "Melodia soi" -valinnan, värit etenevät tahdissa ja lapsi soittaa itse. Tauko pysäyttää, Alusta aloittaa alusta, Toista uudelleen soittaa kappaletta silmukassa.</p>
+      <p><b>Harjoittele nuotti kerrallaan:</b> sovellus odottaa, että vihreää kosketinta painetaan. Väärästä koskettimesta ei rangaista, vihreä vain odottaa. Nuolinapeilla voi siirtyä nuotin eteen- tai taaksepäin.</p>
+      <p><b>Sävelten nimet</b> ovat suomalaisittain: C D E F G A H. Tietokoneella voi soittaa myös näppäimistöllä (Z–M alempi oktaavi, Q–U ylempi).</p>
+      <p id="songSource"></p>
+    </details>
+  </main>
+
+  <div id="celebrate" class="celebrate" hidden>
+    <div class="card">
+      <div class="big-emoji">🎉🎄⭐</div>
+      <h2>Hienosti soitettu!</h2>
+      <button id="againBtn" class="big green">Soitetaan uudestaan</button>
+    </div>
+  </div>
+
+  <script src="songs.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
